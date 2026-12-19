@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Prediction Result</h1>
+    <div class="result {{ 'forged' if label == 'Forged' else 'genuine' }}">
+      This banknote is predicted to be <span>{{ label }}</span>
+    </div>
+
+    <table>
+      <tr><th>Class</th><th>Probability</th></tr>
+      <tr><td>Genuine</td><td>{{ prob_genuine }}%</td></tr>
+      <tr><td>Forged</td><td>{{ prob_forged }}%</td></tr>
+    </table>
+
+    <h3>Your input</h3>
+    <table>
+      {% for lbl, val in inputs %}
+      <tr><td>{{ lbl }}</td><td>{{ val }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <a class="btn" href="{{ url_for('index') }}">Try another banknote</a>
+  </div>
+</body>
+</html>

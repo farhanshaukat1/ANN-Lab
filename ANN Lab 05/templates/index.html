@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banknote Authentication</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Banknote Authentication</h1>
+    <p class="sub">Enter the 4 wavelet features of a banknote image. An ANN will predict if it is <b>Genuine</b> or <b>Forged</b>.</p>
+
+    {% if errors %}
+    <div class="error">
+      <b>Please fix the following:</b>
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('predict') }}">
+      {% for name, label, hint in features %}
+      <label for="{{ name }}">{{ label }}</label>
+      <input type="text" id="{{ name }}" name="{{ name }}" placeholder="{{ hint }}"
+             value="{{ old.get(name, '') }}" autocomplete="off">
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+    <p class="foot">UCI Banknote Authentication dataset | ANN + Flask</p>
+  </div>
+</body>
+</html>
